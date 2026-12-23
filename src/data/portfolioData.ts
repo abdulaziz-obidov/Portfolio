@@ -102,6 +102,17 @@ export const services: Service[] = [
 
 export const projects: Project[] = [
   {
+    id: "aura-ai-shopify",
+    title: "Aura AI — Shopify Shopping Assistant",
+    description: "Production Shopify AI shopping assistant with live GraphQL catalog sync, HMAC-verified webhooks, multi-variant (Size/Color) selection, dynamic currency, Shadow DOM storefront widget, and merchant analytics dashboard.",
+    tags: ["Shopify GraphQL", "Google Gemini", "React", "Node.js", "PostgreSQL"],
+    image: "/images/aura-ai.jpg",
+    githubUrl: "https://github.com/abdulaziz-obidov/shopify",
+    liveUrl: "https://shopify-v6zm.onrender.com",
+    featured: true,
+    category: "AI & Shopify"
+  },
+  {
     id: "ai-assistant",
     title: "AI Intelligence Assistant",
     description: "Hujjatlar tahlili, jonli veb-qidiruv va aqlli tavsiyalar beruvchi universal AI chatbot platformasi.",
@@ -161,7 +172,8 @@ export const techStack: TechItem[] = [
   { name: "MongoDB", category: "Database", iconName: "Boxes", level: "Intermediate" },
   { name: "Git & GitHub", category: "Tools & AI", iconName: "GitBranch", level: "Advanced" },
   { name: "Linux / Ubuntu", category: "Tools & AI", iconName: "TerminalSquare", level: "Intermediate" },
-  { name: "OpenAI & Gemini API", category: "Tools & AI", iconName: "Sparkles", level: "Experienced" }
+  { name: "OpenAI & Gemini API", category: "Tools & AI", iconName: "Sparkles", level: "Experienced" },
+  { name: "Shopify & GraphQL", category: "Backend", iconName: "ShoppingBag", level: "Experienced" }
 ];
 
 export const processSteps = [
