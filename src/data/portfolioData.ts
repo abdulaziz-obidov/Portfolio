@@ -136,12 +136,12 @@ export const projects: Project[] = [
   },
   {
     id: "telegram-commerce",
-    title: "Telegram Smart Store & TMA",
-    description: "Telegram ichida ishlovchi interaktiv mini-app: katalog, savat, Click/Payme to'lovlari va buyurtma boshqaruvi.",
-    tags: ["React", "TypeScript", "Telegram API", "Node.js"],
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
-    githubUrl: "https://github.com/abdulaziz-obidov",
-    liveUrl: "https://github.com/abdulaziz-obidov",
+    title: "UzTech TMA — Telegram Smart Store",
+    description: "Telegram Mini App elektron tijorat platformasi: katalog, promo-kodli savat, Click / Payme / Uzum / Stars to'lovlari hamda real-time sotuvchi va bot webhook paneli.",
+    tags: ["React", "TypeScript", "Telegram TMA", "Click & Payme", "Tailwind CSS"],
+    image: "/images/telegram-store.png",
+    githubUrl: "https://github.com/abdulaziz-obidov/telegram-smart-store",
+    liveUrl: "https://telegram-smart-store.vercel.app",
     featured: true,
     category: "Mobile & TMA"
   }
