@@ -125,12 +125,12 @@ export const projects: Project[] = [
   },
   {
     id: "taskflow",
-    title: "TaskFlow Collaborative App",
-    description: "Jamoalar uchun vazifalarni boshqarish, Kanban taxtasi, sprintlar va real-time xabardorlik tizimi.",
-    tags: ["React", "Node.js", "MongoDB", "Tailwind CSS"],
-    image: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80",
-    githubUrl: "https://github.com/abdulaziz-obidov",
-    liveUrl: "https://github.com/abdulaziz-obidov",
+    title: "TaskFlow — Collaborative Agile Workspace",
+    description: "Jamoalar uchun interaktiv Drag & Drop Kanban taxtasi, sprint analitikasi, subtask va izohlar tizimi hamda real-time faollik tarixi.",
+    tags: ["React", "TypeScript", "Tailwind CSS", "Drag & Drop", "Agile Sprint"],
+    image: "/images/taskflow.png",
+    githubUrl: "https://github.com/abdulaziz-obidov/taskflow-app",
+    liveUrl: "https://taskflow-app-seven-neon.vercel.app",
     featured: true,
     category: "Full-Stack"
   },
