@@ -5,7 +5,7 @@ import { projects, type Project } from '../data/portfolioData';
 
 export const Projects: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
-  const categories = ['All', 'AI & Web', 'Full-Stack', 'Mobile & TMA', 'Dashboard'];
+  const categories = ['All', ...Array.from(new Set(projects.map((p) => p.category)))];
 
   const filteredProjects = selectedCategory === 'All'
     ? projects

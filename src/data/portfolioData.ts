@@ -104,7 +104,7 @@ export const projects: Project[] = [
   {
     id: "aura-ai-shopify",
     title: "Aura AI — Shopify Shopping Assistant",
-    description: "Production Shopify AI shopping assistant with live GraphQL catalog sync, HMAC-verified webhooks, multi-variant (Size/Color) selection, dynamic currency, Shadow DOM storefront widget, and merchant analytics dashboard.",
+    description: "Shopify do'konlari uchun Gemini AI asosidagi aqlli savdo yordamchisi: GraphQL katalog sinxronizatsiyasi, HMAC webhooklar, o'lcham/rang tanlash, Shadow DOM vidjeti va analitika paneli.",
     tags: ["Shopify GraphQL", "Google Gemini", "React", "Node.js", "PostgreSQL"],
     image: "/images/aura-ai.jpg",
     githubUrl: "https://github.com/abdulaziz-obidov/shopify",
@@ -113,15 +113,15 @@ export const projects: Project[] = [
     category: "AI & Shopify"
   },
   {
-    id: "ai-assistant",
-    title: "AI Intelligence Assistant",
-    description: "Hujjatlar tahlili, jonli veb-qidiruv va aqlli tavsiyalar beruvchi universal AI chatbot platformasi.",
-    tags: ["React", "TypeScript", "OpenAI API", "Tailwind CSS"],
-    image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80",
-    githubUrl: "https://github.com/abdulaziz-obidov",
-    liveUrl: "https://github.com/abdulaziz-obidov",
+    id: "fintrack",
+    title: "FinTrack — Smart Finance & AI Analytics",
+    description: "Daromad va xarajatlarni boshqarish, valyuta konvertatsiyasi (USD/UZS), interaktiv SVG grafiklar, byudjet nazorati va 3 oylik AI moliyaviy prognoz paneli.",
+    tags: ["React", "TypeScript", "Tailwind CSS", "AI Forecast", "SVG Charts"],
+    image: "/images/fintrack.png",
+    githubUrl: "https://github.com/abdulaziz-obidov/fintrack-dashboard",
+    liveUrl: "https://fintrack-dashboard-rouge.vercel.app",
     featured: true,
-    category: "AI & Web"
+    category: "Dashboard"
   },
   {
     id: "taskflow",
@@ -144,17 +144,6 @@ export const projects: Project[] = [
     liveUrl: "https://github.com/abdulaziz-obidov",
     featured: true,
     category: "Mobile & TMA"
-  },
-  {
-    id: "fintrack",
-    title: "FinTrack Dashboard",
-    description: "Daromad va xarajatlarni hisoblovchi, interaktiv grafiklar va moliyaviy bashoratlar taqdim etuvchi zamonaviy analitika portali.",
-    tags: ["Next.js", "PostgreSQL", "Tailwind CSS", "Chart.js"],
-    image: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1200&q=80",
-    githubUrl: "https://github.com/abdulaziz-obidov",
-    liveUrl: "https://github.com/abdulaziz-obidov",
-    featured: true,
-    category: "Dashboard"
   }
 ];
 

@@ -13,7 +13,8 @@ import {
   GitBranch, 
   TerminalSquare, 
   Sparkles,
-  Layers
+  Layers,
+  ShoppingBag
 } from 'lucide-react';
 import { techStack } from '../data/portfolioData';
 
@@ -48,6 +49,8 @@ export const TechStack: React.FC = () => {
         return <TerminalSquare className="w-7 h-7 text-amber-500" />;
       case 'OpenAI & Gemini API':
         return <Sparkles className="w-7 h-7 text-purple-400 animate-pulse" />;
+      case 'Shopify & GraphQL':
+        return <ShoppingBag className="w-7 h-7 text-emerald-500" />;
       default:
         return <Code className="w-7 h-7 text-indigo-400" />;
     }
