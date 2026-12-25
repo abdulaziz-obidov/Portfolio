@@ -108,7 +108,7 @@ export const projects: Project[] = [
     tags: ["Shopify GraphQL", "Google Gemini", "React", "Node.js", "PostgreSQL"],
     image: "/images/aura-ai.jpg",
     githubUrl: "https://github.com/abdulaziz-obidov/shopify",
-    liveUrl: "https://shopify-v6zm.onrender.com",
+    liveUrl: "https://aura-ai-shopify.vercel.app",
     featured: true,
     category: "AI & Shopify"
   },
