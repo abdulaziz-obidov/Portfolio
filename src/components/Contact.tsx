@@ -1,257 +1,294 @@
 import React, { useState } from 'react';
-import { Send, Mail, Phone, CheckCircle2, Sparkles } from 'lucide-react';
-import { GithubIcon, TelegramIcon } from './icons/SocialIcons';
 import confetti from 'canvas-confetti';
+import { ArrowUpRight, CheckCircle2, Mail, Phone, Send } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
+import { GithubIcon, TelegramIcon } from './icons/SocialIcons';
+import { Magnetic } from './spatial/Magnetic';
+import { ScrollCameraSection } from './spatial/ScrollCameraSection';
 
 export const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     projectType: 'Frontend Development',
-    message: ''
+    message: '',
   });
   const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) {
-      alert("Iltimos, barcha maydonlarni to'ldiring!");
-      return;
-    }
+    if (!formData.name || !formData.email || !formData.message) return;
 
-    // Trigger confetti
     try {
       confetti({
-        particleCount: 80,
-        spread: 70,
-        origin: { y: 0.6 }
+        particleCount: 70,
+        spread: 65,
+        origin: { y: 0.65 },
+        colors: ['#10B981', '#F59E0B', '#F8FAFC'],
       });
     } catch {
-      // fallback if confetti fails
+      // ignore if confetti fails in restricted environment
     }
 
     setSubmitted(true);
 
-    // Prepare telegram direct link
     const telegramText = encodeURIComponent(
       `Assalomu alaykum Abdulaziz!\n\nIsmim: ${formData.name}\nEmail: ${formData.email}\nLoyiha turi: ${formData.projectType}\nXabar: ${formData.message}`
     );
 
-    // Open Telegram after brief delay
     setTimeout(() => {
       window.open(`https://t.me/abdulaziz_obidov02?text=${telegramText}`, '_blank');
-    }, 1200);
+    }, 1000);
   };
 
-  return (
-    <section id="contact" className="py-24 relative">
-      {/* Background ambient lighting */}
-      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-500/10 blur-3xl rounded-full -z-10 pointer-events-none" />
+  const directChannels = [
+    {
+      label: 'Telegram',
+      handle: personalInfo.telegram,
+      href: personalInfo.telegramUrl,
+      icon: TelegramIcon,
+      accent: 'emerald',
+      external: true,
+    },
+    {
+      label: 'GitHub',
+      handle: 'abdulaziz-obidov',
+      href: personalInfo.github,
+      icon: GithubIcon,
+      accent: 'amber',
+      external: true,
+    },
+    {
+      label: 'Email',
+      handle: personalInfo.email,
+      href: `mailto:${personalInfo.email}`,
+      icon: Mail,
+      accent: 'emerald',
+      external: false,
+    },
+    {
+      label: 'Phone',
+      handle: personalInfo.phone,
+      href: `tel:${personalInfo.phone.replace(/\s+/g, '')}`,
+      icon: Phone,
+      accent: 'amber',
+      external: false,
+    },
+  ];
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Title */}
-        <div className="max-w-2xl mb-14 space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-100 dark:border-indigo-800/50">
-            ✦ LET'S CONNECT
-          </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+  return (
+    <section id="contact" className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 relative">
+      <ScrollCameraSection className="max-w-6xl mx-auto">
+        <div className="space-y-3 max-w-2xl mb-12">
+          <p className="font-mono-tech text-[11px] sm:text-xs uppercase tracking-[0.2em] text-slate-400">
+            <span className="text-amber-400">06</span> // Initiate Project
+          </p>
+          <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-[#F8FAFC] leading-[1.06]">
             Have a Project in Mind?
           </h2>
-          <p className="text-slate-600 dark:text-slate-400 text-base sm:text-lg">
-            I'm always open to discussing new opportunities, exciting projects, or just having a chat about tech and ideas.
+          <p className="text-sm sm:text-base text-slate-400 leading-relaxed">
+            Yangi g&apos;oya, veb-ilova, AI yordamchi yoki Telegram Mini App bo&apos;yicha hamkorlik uchun to&apos;g&apos;ridan-to&apos;g&apos;ri yozing.
           </p>
-
-          {/* Social Icons row */}
-          <div className="flex items-center gap-3 pt-4">
-            <a
-              href={personalInfo.telegramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-11 h-11 rounded-full glass-panel flex items-center justify-center text-slate-700 dark:text-slate-200 hover:text-sky-500 hover:border-sky-400/60 transition-all shadow-sm"
-              title="Telegram"
-            >
-              <TelegramIcon className="w-5 h-5" />
-            </a>
-            <a
-              href={personalInfo.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-11 h-11 rounded-full glass-panel flex items-center justify-center text-slate-700 dark:text-slate-200 hover:text-indigo-600 hover:border-indigo-400/60 transition-all shadow-sm"
-              title="GitHub"
-            >
-              <GithubIcon className="w-5 h-5" />
-            </a>
-            <a
-              href={`mailto:${personalInfo.email}`}
-              className="w-11 h-11 rounded-full glass-panel flex items-center justify-center text-slate-700 dark:text-slate-200 hover:text-rose-500 hover:border-rose-400/60 transition-all shadow-sm"
-              title="Email"
-            >
-              <Mail className="w-5 h-5" />
-            </a>
-            <a
-              href={`tel:${personalInfo.phone.replace(/\s+/g, '')}`}
-              className="w-11 h-11 rounded-full glass-panel flex items-center justify-center text-slate-700 dark:text-slate-200 hover:text-emerald-500 hover:border-emerald-400/60 transition-all shadow-sm"
-              title="Phone"
-            >
-              <Phone className="w-5 h-5" />
-            </a>
-          </div>
         </div>
 
-        {/* Contact Container Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
-          {/* Left Form: Form Inputs */}
-          <div className="lg:col-span-8 glass-panel p-8 sm:p-10 rounded-3xl border border-white/80 dark:border-slate-800 shadow-xl">
+        {/* Split Obsidian Contact Monolith */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          {/* Left 7 Cols: Project Inquiry Form */}
+          <div
+            data-accent="emerald"
+            className="lg:col-span-7 obsidian-card rounded-3xl p-6 sm:p-8 lg:p-9 min-w-0 flex flex-col justify-center"
+          >
             {submitted ? (
               <div className="py-12 text-center space-y-4">
-                <div className="w-16 h-16 rounded-full bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-500 text-emerald-500 flex items-center justify-center mx-auto">
+                <div className="w-16 h-16 rounded-2xl obsidian-well border border-emerald-500/45 text-emerald-400 flex items-center justify-center mx-auto">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
-                <h3 className="text-2xl font-bold text-slate-900 dark:text-white">
-                  Rahmat! Xabaringiz qabul qilindi.
+                <h3 className="font-display text-2xl font-bold text-[#F8FAFC]">
+                  Rahmat! Xabaringiz tayyorlandi.
                 </h3>
-                <p className="text-slate-600 dark:text-slate-300 max-w-md mx-auto text-sm">
-                  Telegram ilovangiz ochilmoqda, xabarni to'g'ridan-to'g'ri yuborishingiz mumkin. Tez orada siz bilan bog'lanaman!
+                <p className="text-sm text-slate-400 max-w-md mx-auto leading-relaxed">
+                  Telegram ilovangiz ochilmoqda — xabarni to&apos;g&apos;ridan-to&apos;g&apos;ri yuborishingiz mumkin. Tez orada javob beraman!
                 </p>
                 <button
+                  type="button"
                   onClick={() => setSubmitted(false)}
-                  className="mt-4 px-6 py-2.5 rounded-full bg-slate-100 dark:bg-slate-800 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-200"
+                  className="btn-obsidian-glass min-h-[44px] px-6 rounded-xl text-xs font-semibold mt-2 cursor-pointer"
                 >
                   Yana xabar yozish
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  {/* Name Input */}
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                    <label
+                      htmlFor="contact-name"
+                      className="font-mono-tech text-[11px] uppercase tracking-wider text-slate-400 block"
+                    >
                       Your Name
                     </label>
                     <input
+                      id="contact-name"
                       type="text"
                       required
-                      placeholder="John Doe"
+                      placeholder="Sardor Alimov"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full px-4 py-3.5 rounded-2xl bg-white/60 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-indigo-500 dark:focus:border-indigo-400 text-slate-900 dark:text-white text-sm transition-all"
+                      className="w-full min-h-[46px] px-4 rounded-xl obsidian-well text-sm text-[#F8FAFC] placeholder:text-slate-600 focus:outline-none focus:border-emerald-500/70 transition-colors"
                     />
                   </div>
 
-                  {/* Email Input */}
                   <div className="space-y-2">
-                    <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                    <label
+                      htmlFor="contact-email"
+                      className="font-mono-tech text-[11px] uppercase tracking-wider text-slate-400 block"
+                    >
                       Your Email
                     </label>
                     <input
+                      id="contact-email"
                       type="email"
                       required
-                      placeholder="john@example.com"
+                      placeholder="you@company.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full px-4 py-3.5 rounded-2xl bg-white/60 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-indigo-500 dark:focus:border-indigo-400 text-slate-900 dark:text-white text-sm transition-all"
+                      className="w-full min-h-[46px] px-4 rounded-xl obsidian-well text-sm text-[#F8FAFC] placeholder:text-slate-600 focus:outline-none focus:border-emerald-500/70 transition-colors"
                     />
                   </div>
                 </div>
 
-                {/* Project Type Select */}
                 <div className="space-y-2">
-                  <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                  <label
+                    htmlFor="contact-type"
+                    className="font-mono-tech text-[11px] uppercase tracking-wider text-slate-400 block"
+                  >
                     Project Type
                   </label>
                   <select
+                    id="contact-type"
                     value={formData.projectType}
                     onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
-                    className="w-full px-4 py-3.5 rounded-2xl bg-white/60 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-indigo-500 dark:focus:border-indigo-400 text-slate-900 dark:text-white text-sm transition-all"
+                    className="w-full min-h-[46px] px-4 rounded-xl obsidian-well text-sm text-[#F8FAFC] focus:outline-none focus:border-emerald-500/70 transition-colors"
                   >
-                    <option value="Frontend Development">Frontend Development (React / Next.js)</option>
-                    <option value="Full-Stack Web App">Full-Stack Web App (Node.js, PostgreSQL)</option>
-                    <option value="AI Solutions & Chatbots">AI Solutions & Chatbots (OpenAI, Gemini)</option>
-                    <option value="Telegram Bot & Mini App">Telegram Bot & Mini App (TMA)</option>
-                    <option value="Other Consulting">Boshqa loyiha yoki maslahat</option>
+                    <option value="Frontend Development" className="bg-[#0B0D12]">
+                      Frontend Development (React / Next.js)
+                    </option>
+                    <option value="Full-Stack Web App" className="bg-[#0B0D12]">
+                      Full-Stack Web App (Node.js, PostgreSQL)
+                    </option>
+                    <option value="AI Solutions & Chatbots" className="bg-[#0B0D12]">
+                      AI Solutions &amp; Chatbots (OpenAI, Gemini)
+                    </option>
+                    <option value="Telegram Bot & Mini App" className="bg-[#0B0D12]">
+                      Telegram Bot &amp; Mini App (TMA)
+                    </option>
+                    <option value="Other Consulting" className="bg-[#0B0D12]">
+                      Boshqa loyiha yoki maslahat
+                    </option>
                   </select>
                 </div>
 
-                {/* Message Textarea */}
                 <div className="space-y-2">
-                  <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                  <label
+                    htmlFor="contact-message"
+                    className="font-mono-tech text-[11px] uppercase tracking-wider text-slate-400 block"
+                  >
                     Your Message
                   </label>
                   <textarea
+                    id="contact-message"
                     rows={4}
                     required
-                    placeholder="Tell me about your project, timeline and goals..."
+                    placeholder="Loyihangiz maqsadi, muddati va asosiy talablarini qisqacha yozing..."
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full px-4 py-3.5 rounded-2xl bg-white/60 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 focus:outline-none focus:border-indigo-500 dark:focus:border-indigo-400 text-slate-900 dark:text-white text-sm transition-all resize-none"
-                  ></textarea>
+                    className="w-full p-4 rounded-xl obsidian-well text-sm text-[#F8FAFC] placeholder:text-slate-600 focus:outline-none focus:border-emerald-500/70 transition-colors resize-none"
+                  />
                 </div>
 
-                {/* Submit Button */}
                 <button
                   type="submit"
-                  className="btn-gradient w-full py-4 rounded-2xl text-white font-bold text-base shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 transform hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center justify-center gap-2"
+                  className="btn-obsidian-emerald w-full min-h-[48px] rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <span>Send Message</span>
-                  <Send className="w-4 h-4" />
+                  <span>Send via Telegram</span>
+                  <Send className="w-4 h-4 text-emerald-400" />
                 </button>
               </form>
             )}
           </div>
 
-          {/* Right Card: Feature Highlights */}
-          <div className="lg:col-span-4 glass-panel p-8 rounded-3xl border border-white/80 dark:border-slate-800 shadow-xl space-y-6">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-blue-500 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/30">
-              <Sparkles className="w-7 h-7" />
-            </div>
-
-            <div className="space-y-2">
-              <h3 className="text-2xl font-extrabold text-slate-900 dark:text-white">
-                Let's Build Something Amazing Together
+          {/* Right 5 Cols: Direct Magnetic Contact Channels & Guarantees */}
+          <div
+            data-accent="amber"
+            className="lg:col-span-5 obsidian-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-7 min-w-0"
+          >
+            <div className="space-y-3">
+              <p className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-amber-400">
+                Direct Channels
+              </p>
+              <h3 className="font-display text-2xl font-bold text-[#F8FAFC] leading-snug">
+                Let&apos;s Build Something Enduring
               </h3>
-              <p className="text-sm text-slate-600 dark:text-slate-400">
-                Har bir loyihaga individual yondashuv, yuqori sifat va muddatlarga qat'iy rioya etish.
+              <p className="text-sm text-slate-400 leading-relaxed">
+                Har bir loyihaga individual yondashuv, toza arxitektura va belgilangan muddatga qat&apos;iy rioya qilish.
               </p>
             </div>
 
-            <div className="space-y-3.5 pt-2 border-t border-slate-200/80 dark:border-slate-800">
+            <div className="space-y-2.5">
+              {directChannels.map((ch) => {
+                const Icon = ch.icon;
+                const isEmerald = ch.accent === 'emerald';
+                return (
+                  <Magnetic key={ch.label} strength={0.14} maxShift={5} className="w-full">
+                    <a
+                      href={ch.href}
+                      target={ch.external ? '_blank' : undefined}
+                      rel={ch.external ? 'noopener noreferrer' : undefined}
+                      className={`w-full min-h-[58px] px-4 py-3 rounded-xl obsidian-well flex items-center justify-between gap-3 transition-colors group ${
+                        isEmerald
+                          ? 'hover:border-emerald-500/50'
+                          : 'hover:border-amber-500/50'
+                      }`}
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span
+                          className={`w-9 h-9 rounded-lg bg-white/[0.03] border border-white/[0.06] flex items-center justify-center shrink-0 ${
+                            isEmerald ? 'text-emerald-400' : 'text-amber-400'
+                          }`}
+                        >
+                          <Icon className="w-4 h-4" />
+                        </span>
+                        <div className="min-w-0">
+                          <div className="text-[11px] font-medium text-slate-400">
+                            {ch.label}
+                          </div>
+                          <div className="font-mono-tech text-xs text-[#F8FAFC] truncate">
+                            {ch.handle}
+                          </div>
+                        </div>
+                      </div>
+                      <ArrowUpRight className="w-4 h-4 text-slate-500 group-hover:text-[#F8FAFC] transition-colors shrink-0" />
+                    </a>
+                  </Magnetic>
+                );
+              })}
+            </div>
+
+            <div className="pt-4 border-t border-white/[0.06] space-y-2.5">
               {[
-                "Tezkor javob (24 soat ichida)",
-                "Shaffof va aniq muloqot",
-                "Mijoz maqsadiga yo'naltirilgan yechim",
-                "Uzoq muddatli qo'llab-quvvatlash"
-              ].map((item, idx) => (
-                <div key={idx} className="flex items-center gap-3">
-                  <div className="w-5 h-5 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0">
-                    <CheckCircle2 className="w-4 h-4" />
-                  </div>
-                  <span className="text-sm font-semibold text-slate-700 dark:text-slate-300">
-                    {item}
-                  </span>
+                '24 soat ichida tezkor javob',
+                'Shaffof jarayon va muntazam yangilanishlar',
+                'Ishga tushirgandan keyingi texnik ko\'mak',
+              ].map((item) => (
+                <div key={item} className="flex items-center gap-2.5 text-xs text-slate-300">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <span>{item}</span>
                 </div>
               ))}
             </div>
-
-            {/* Direct Telegram fast badge */}
-            <div className="pt-4">
-              <a
-                href={personalInfo.telegramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full py-3 px-4 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/50 flex items-center justify-between text-sky-700 dark:text-sky-300 hover:bg-sky-100 transition-colors group"
-              >
-                <span className="text-xs font-bold">Telegram'da tezkor yozish</span>
-                <TelegramIcon className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </a>
-            </div>
           </div>
-
         </div>
-
-      </div>
+      </ScrollCameraSection>
     </section>
   );
 };

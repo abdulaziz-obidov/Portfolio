@@ -1,99 +1,133 @@
 import React, { useState } from 'react';
-import { Star, ChevronLeft, ChevronRight, Quote } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Quote, Star } from 'lucide-react';
 import { testimonials } from '../data/portfolioData';
+import { ScrollCameraSection } from './spatial/ScrollCameraSection';
+import { TiltCard } from './spatial/TiltCard';
+
+function getInitials(name: string): string {
+  return name
+    .split(' ')
+    .map((n) => n[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase();
+}
 
 export const Testimonials: React.FC = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  const prev = () => {
-    setCurrentIndex((prevIdx) => (prevIdx === 0 ? testimonials.length - 1 : prevIdx - 1));
-  };
-
-  const next = () => {
-    setCurrentIndex((prevIdx) => (prevIdx === testimonials.length - 1 ? 0 : prevIdx + 1));
-  };
+  const prev = () =>
+    setCurrentIndex((i) => (i === 0 ? testimonials.length - 1 : i - 1));
+  const next = () =>
+    setCurrentIndex((i) => (i === testimonials.length - 1 ? 0 : i + 1));
 
   const current = testimonials[currentIndex];
 
   return (
-    <section id="testimonials" className="py-24 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          
-          {/* Left Column: Heading & Controls */}
-          <div className="lg:col-span-5 space-y-5">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-100 dark:border-indigo-800/50">
-              ✦ TESTIMONIALS
-            </div>
-            <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              What Clients Say
+    <section id="testimonials" className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 relative">
+      <ScrollCameraSection className="max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* Left Header & Controls */}
+          <div className="lg:col-span-5 space-y-5 min-w-0">
+            <p className="font-mono-tech text-[11px] sm:text-xs uppercase tracking-[0.2em] text-slate-400">
+              <span className="text-emerald-400">05</span> // Client Verification
+            </p>
+            <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-[#F8FAFC] leading-[1.06]">
+              Trusted by Founders &amp; Teams
             </h2>
-            <p className="text-slate-600 dark:text-slate-400 text-base sm:text-lg">
-              Real feedback from amazing clients and teammates I've had the pleasure to work with on challenging digital products.
+            <p className="text-sm sm:text-base text-slate-400 leading-relaxed">
+              Birga ishlagan mijozlar va loyiha rahbarlarining real fikrlari hamda natijaga asoslangan tavsiyalari.
             </p>
 
-            {/* Slider navigation buttons */}
-            <div className="flex items-center gap-3 pt-4">
+            <div className="flex items-center gap-3 pt-2">
               <button
+                type="button"
                 onClick={prev}
-                className="w-12 h-12 rounded-full glass-panel flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-indigo-600 hover:text-white transition-all shadow-md active:scale-95"
                 aria-label="Previous testimonial"
+                className="w-11 h-11 rounded-xl btn-obsidian-glass inline-flex items-center justify-center cursor-pointer"
               >
-                <ChevronLeft className="w-5 h-5" />
+                <ChevronLeft className="w-4 h-4" />
               </button>
               <button
+                type="button"
                 onClick={next}
-                className="w-12 h-12 rounded-full glass-panel flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-indigo-600 hover:text-white transition-all shadow-md active:scale-95"
                 aria-label="Next testimonial"
+                className="w-11 h-11 rounded-xl btn-obsidian-glass inline-flex items-center justify-center cursor-pointer"
               >
-                <ChevronRight className="w-5 h-5" />
+                <ChevronRight className="w-4 h-4" />
               </button>
-              <span className="text-sm font-medium text-slate-500 dark:text-slate-400 ml-2">
-                {currentIndex + 1} / {testimonials.length}
+
+              <span className="font-mono-tech text-xs text-slate-400 ml-1">
+                0{currentIndex + 1} / 0{testimonials.length}
               </span>
+
+              <div className="flex items-center ml-auto sm:ml-2">
+                {testimonials.map((t, idx) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    aria-label={`View testimonial from ${t.name}`}
+                    onClick={() => setCurrentIndex(idx)}
+                    className="w-11 h-11 inline-flex items-center justify-center rounded-xl cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/70"
+                  >
+                    <span
+                      className={`h-1.5 rounded-full transition-all block ${
+                        idx === currentIndex
+                          ? 'w-6 bg-emerald-400'
+                          : 'w-2 bg-white/20 hover:bg-white/40'
+                      }`}
+                    />
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 
-          {/* Right Column: Active Testimonial Card */}
-          <div className="lg:col-span-7">
-            <div className="glass-panel p-8 sm:p-10 rounded-3xl relative border border-white/90 dark:border-slate-800 shadow-xl transition-all duration-500">
-              <Quote className="absolute top-6 right-8 w-14 h-14 text-indigo-500/10 dark:text-indigo-400/10" />
+          {/* Right Quote Monolith */}
+          <div className="lg:col-span-7 min-w-0">
+            <TiltCard
+              maxTilt={4}
+              accent="amber"
+              className="rounded-3xl p-7 sm:p-10 relative"
+            >
+              <Quote
+                aria-hidden="true"
+                className="absolute top-6 right-7 w-12 h-12 text-amber-400/12 pointer-events-none"
+              />
 
-              {/* Star Rating */}
-              <div className="flex items-center gap-1.5 mb-6">
+              <div className="flex items-center gap-1 mb-6" aria-label={`${current.rating} out of 5 stars`}>
                 {[...Array(current.rating)].map((_, i) => (
-                  <Star key={i} className="w-5 h-5 fill-amber-400 text-amber-400" />
+                  <Star
+                    key={i}
+                    className="w-4 h-4 fill-amber-400 text-amber-400"
+                  />
                 ))}
               </div>
 
-              {/* Quote text */}
-              <p className="text-lg sm:text-xl text-slate-700 dark:text-slate-200 font-medium leading-relaxed italic mb-8">
-                "{current.content}"
-              </p>
+              <blockquote className="text-base sm:text-xl font-medium text-[#F8FAFC] leading-relaxed mb-8">
+                &ldquo;{current.content}&rdquo;
+              </blockquote>
 
-              {/* Client Info */}
-              <div className="flex items-center gap-4 pt-4 border-t border-slate-100 dark:border-slate-800">
-                <img
-                  src={current.avatar}
-                  alt={current.name}
-                  className="w-13 h-13 rounded-full object-cover border-2 border-indigo-500/30"
-                />
-                <div>
-                  <h4 className="font-bold text-base text-slate-900 dark:text-white">
+              <div className="flex items-center gap-4 pt-5 border-t border-white/[0.06]">
+                <div className="w-12 h-12 rounded-xl obsidian-well border border-amber-500/35 flex items-center justify-center shrink-0">
+                  <span className="font-mono-tech text-xs font-bold text-amber-300">
+                    {getInitials(current.name)}
+                  </span>
+                </div>
+                <div className="min-w-0">
+                  <div className="font-display text-sm sm:text-base font-bold text-[#F8FAFC] truncate">
                     {current.name}
-                  </h4>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
-                    {current.role} • <span className="text-indigo-600 dark:text-indigo-400 font-semibold">{current.company}</span>
-                  </p>
+                  </div>
+                  <div className="font-mono-tech text-[11px] text-slate-400 truncate mt-0.5">
+                    {current.role} ·{' '}
+                    <span className="text-emerald-400">{current.company}</span>
+                  </div>
                 </div>
               </div>
-            </div>
+            </TiltCard>
           </div>
-
         </div>
-
-      </div>
+      </ScrollCameraSection>
     </section>
   );
 };

@@ -1,160 +1,246 @@
 import React from 'react';
-import { ArrowRight, Download, Brain, Layers, Sparkles } from 'lucide-react';
+import { ArrowRight, Brain, Download, Layers } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
+import { Magnetic } from './spatial/Magnetic';
+import { TiltCard } from './spatial/TiltCard';
 
 export const Hero: React.FC = () => {
   return (
-    <section id="home" className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden">
-      {/* Ambient background glows */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-tr from-blue-400/20 via-indigo-300/15 to-purple-400/20 blur-3xl rounded-full -z-10 pointer-events-none" />
-      <div className="absolute top-20 right-10 w-96 h-96 bg-cyan-400/15 blur-3xl rounded-full -z-10 pointer-events-none" />
-      <div className="absolute bottom-10 left-10 w-80 h-80 bg-violet-400/15 blur-3xl rounded-full -z-10 pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          
-          {/* Left Column: Intro & CTA */}
-          <div className="lg:col-span-7 flex flex-col items-start space-y-6">
-            
-            {/* Availability Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-pill border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-xs font-semibold shadow-xs">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-              </span>
-              <span>{personalInfo.status}</span>
-            </div>
-
-            {/* Main Greeting & Name */}
-            <div className="space-y-2">
-              <span className="text-xl sm:text-2xl font-semibold text-slate-600 dark:text-slate-300">
-                Hi, I'm
-              </span>
-              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1]">
-                <span className="block">{personalInfo.name}</span>
-              </h1>
-            </div>
-
-            {/* Profession Titles */}
-            <div className="flex flex-wrap items-center gap-2 text-sm sm:text-base font-semibold text-indigo-600 dark:text-indigo-400">
-              <span>Full-Stack Developer</span>
-              <span className="text-slate-300 dark:text-slate-700">•</span>
-              <span>Frontend Engineer</span>
-              <span className="text-slate-300 dark:text-slate-700">•</span>
-              <span>AI Engineer</span>
-            </div>
-
-            {/* Bio */}
-            <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed">
-              {personalInfo.bio}
-            </p>
-
-            {/* CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-4 pt-2 w-full sm:w-auto">
-              <a
-                href="#contact"
-                className="btn-gradient inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl text-white font-semibold text-base shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 transform hover:-translate-y-0.5 transition-all w-full sm:w-auto"
-              >
-                <span>Let's Work Together</span>
-                <ArrowRight className="w-5 h-5" />
-              </a>
-
-              <a
-                href={personalInfo.resumePath}
-                download="Abdulaziz_Obidov_Resume.pdf"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white/80 dark:bg-slate-800/80 hover:bg-white dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 font-semibold text-base border border-slate-200 dark:border-slate-700/80 shadow-xs hover:border-indigo-400 dark:hover:border-indigo-500/60 transition-all w-full sm:w-auto"
-              >
-                <Download className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-                <span>Download Resume</span>
-              </a>
-            </div>
-
-            {/* Stats Row */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-8 w-full border-t border-slate-200/80 dark:border-slate-800/80">
-              {personalInfo.stats.map((stat, idx) => (
-                <div key={idx} className="flex flex-col">
-                  <span className="text-2xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-300">
-                    {stat.value}
-                  </span>
-                  <span className="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 mt-0.5">
-                    {stat.label}
-                  </span>
-                </div>
-              ))}
-            </div>
-
-          </div>
-
-          {/* Right Column: 3D Photo & Floating Badges */}
-          <div className="lg:col-span-5 relative flex items-center justify-center">
-            
-            {/* Ambient decorative elements */}
-            <div className="relative w-full max-w-[420px] aspect-[4/5] sm:aspect-square flex items-center justify-center">
-              
-              {/* Outer soft glow rings */}
-              <div className="absolute inset-0 rounded-[40px] bg-gradient-to-tr from-blue-500/20 via-indigo-500/10 to-purple-500/20 blur-2xl transform scale-95" />
-              
-              {/* Main Photo Card */}
-              <div className="relative w-full h-full rounded-[36px] overflow-hidden p-3 glass-panel shadow-2xl border border-white/80 dark:border-slate-700/60 group">
-                <div className="w-full h-full rounded-[28px] overflow-hidden bg-gradient-to-b from-indigo-50 to-slate-100 dark:from-slate-800 dark:to-slate-900 relative">
-                  <img
-                    src={personalInfo.profileImage}
-                    alt={personalInfo.name}
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
-                  />
-                  {/* Subtle inner gradient vignette */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent opacity-60" />
-                </div>
-              </div>
-
-              {/* Floating Badge 1: AI Solutions (Top Left) */}
-              <div className="absolute -top-4 -left-6 sm:-left-8 glass-panel py-2 px-3.5 rounded-2xl flex items-center gap-3 shadow-xl animate-float-slow z-20">
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-500 flex items-center justify-center text-white shadow-md shadow-cyan-500/30">
-                  <Brain className="w-5 h-5" />
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-xs font-bold text-slate-900 dark:text-white">AI Solutions</span>
-                  <span className="text-[10px] text-slate-500 dark:text-slate-400">Smarter Products</span>
-                </div>
-              </div>
-
-              {/* Floating Badge 2: Modern Web & Mobile Apps (Bottom Right) */}
-              <div className="absolute -bottom-4 -right-4 sm:-right-6 glass-panel py-2 px-3.5 rounded-2xl flex items-center gap-3 shadow-xl animate-float-reverse z-20">
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-500 to-violet-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/30">
-                  <Layers className="w-5 h-5" />
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-xs font-bold text-slate-900 dark:text-white">Modern Web</span>
-                  <span className="text-[10px] text-slate-500 dark:text-slate-400">& Telegram TMA</span>
-                </div>
-              </div>
-
-              {/* Floating Code Card (Bottom Center/Left) */}
-              <div className="absolute bottom-8 -left-4 sm:-left-8 glass-panel px-3.5 py-2.5 rounded-2xl shadow-xl z-20 hidden sm:block border border-white/90 dark:border-slate-700/80">
-                <div className="flex items-center justify-between gap-4 mb-1">
-                  <span className="text-[11px] font-mono text-indigo-600 dark:text-indigo-400 font-semibold">dev_mindset.ts</span>
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                </div>
-                <div className="font-mono text-[11px] text-slate-600 dark:text-slate-300 space-y-0.5 leading-tight">
-                  <p><span className="text-slate-400">//</span> Build</p>
-                  <p><span className="text-slate-400">//</span> Innovate</p>
-                  <p><span className="text-slate-400">//</span> Automate</p>
-                  <p><span className="text-emerald-500">//</span> Grow</p>
-                </div>
-              </div>
-
-              {/* Decorative "Turn Ideas into Reality" */}
-              <div className="absolute -top-10 right-2 hidden md:flex items-center gap-2 transform rotate-6 select-none pointer-events-none">
-                <span className="font-serif italic text-sm text-slate-500 dark:text-slate-400 tracking-wide">
-                  Turn Ideas into Reality
+    <section
+      id="home"
+      className="relative pt-28 sm:pt-36 pb-16 sm:pb-24 px-4 sm:px-6 lg:px-8"
+    >
+      <div className="max-w-6xl mx-auto">
+        {/* Asymmetric 3D Floating Bento Workspace */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          {/* LEFT 7 COLS: Primary Identity Glass Tile */}
+          <TiltCard
+            maxTilt={5}
+            accent="emerald"
+            className="lg:col-span-7 rounded-[28px] p-6 sm:p-9 lg:p-10 flex flex-col justify-between gap-8 min-w-0"
+          >
+            {/* Top Telemetry & Availability Bar */}
+            <div className="flex flex-wrap items-center justify-between gap-3 lg:[transform:translateZ(18px)]">
+              <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full obsidian-well">
+                <span className="relative flex h-2 w-2 shrink-0">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
                 </span>
-                <Sparkles className="w-4 h-4 text-amber-400 animate-bounce" />
+                <span className="text-[11px] sm:text-xs font-medium text-emerald-300">
+                  {personalInfo.status}
+                </span>
               </div>
 
+              <span className="font-mono-tech text-[11px] text-slate-400 tracking-wide">
+                TAS // 41.2995° N
+              </span>
             </div>
 
-          </div>
+            {/* Identity Headline Block */}
+            <div className="space-y-5 lg:[transform:translateZ(26px)] min-w-0">
+              <p className="font-mono-tech text-[11px] sm:text-xs uppercase tracking-[0.18em] text-slate-400">
+                <span className="text-emerald-400">00</span> // Identity &amp; Engineering Craft
+              </p>
 
+              <h1 className="font-display text-4xl sm:text-6xl xl:text-[64px] font-extrabold leading-[1.03] text-[#F8FAFC] tracking-[-0.038em]">
+                {personalInfo.name}
+              </h1>
+
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-sm sm:text-base font-medium text-slate-300">
+                <span>Full-Stack Developer</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400/80" aria-hidden="true" />
+                <span>Frontend Engineer</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-400/80" aria-hidden="true" />
+                <span>AI Engineer</span>
+              </div>
+
+              <p className="text-sm sm:text-base text-slate-400 leading-relaxed max-w-xl">
+                {personalInfo.bio}
+              </p>
+            </div>
+
+            {/* Action Controls */}
+            <div className="flex flex-wrap items-center gap-3.5 pt-2 lg:[transform:translateZ(22px)]">
+              <Magnetic strength={0.2} maxShift={7}>
+                <a
+                  href="#contact"
+                  className="btn-obsidian-emerald min-h-[48px] px-6 rounded-xl inline-flex items-center justify-center gap-2 text-sm font-semibold"
+                >
+                  <span>Let&apos;s Work Together</span>
+                  <ArrowRight className="w-4 h-4 text-emerald-400" />
+                </a>
+              </Magnetic>
+
+              <Magnetic strength={0.18} maxShift={6}>
+                <a
+                  href={personalInfo.resumePath}
+                  download="Abdulaziz_Obidov_Resume.pdf"
+                  className="btn-obsidian-glass min-h-[48px] px-5 rounded-xl inline-flex items-center justify-center gap-2 text-sm font-medium"
+                >
+                  <Download className="w-4 h-4 text-amber-400" />
+                  <span>Download Resume</span>
+                </a>
+              </Magnetic>
+            </div>
+          </TiltCard>
+
+          {/* RIGHT 5 COLS: Portrait & Craft Depth Cluster */}
+          <TiltCard
+            maxTilt={7}
+            accent="amber"
+            className="lg:col-span-5 rounded-[28px] p-3 sm:p-3.5 flex flex-col gap-3 min-w-0"
+          >
+            <div className="relative flex-1 min-h-[300px] sm:min-h-[420px] lg:min-h-[440px] rounded-[20px] overflow-hidden bg-[#080A0F] border border-white/[0.07]">
+              {/* Golden-hour portrait */}
+              <img
+                src={personalInfo.profileImage}
+                alt={personalInfo.name}
+                className="absolute inset-0 w-full h-full object-cover object-top"
+              />
+
+              {/* Subtle warm amber rim bounce & dark bottom readability vignette */}
+              <div
+                className="absolute inset-0 pointer-events-none"
+                style={{
+                  background:
+                    'radial-gradient(circle at 88% 82%, rgba(245,158,11,0.22), transparent 52%), linear-gradient(180deg, rgba(6,7,10,0.2) 0%, rgba(6,7,10,0.03) 44%, rgba(6,7,10,0.85) 100%)',
+                }}
+              />
+
+              {/* Orbiting Micro-Glass Cards (sm+ only so mobile portrait face is 100% unobstructed) */}
+              <div className="hidden sm:flex obsidian-micro-glass ambient-drift-a absolute top-3.5 left-3.5 max-w-[calc(100%-1.75rem)] rounded-xl px-3 py-2 items-center gap-2.5 z-20">
+                <div className="w-8 h-8 rounded-lg obsidian-well flex items-center justify-center border border-emerald-500/35 shrink-0">
+                  <Brain className="w-4 h-4 text-emerald-400" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-xs font-semibold text-[#F8FAFC] leading-tight">
+                    AI Solutions
+                  </div>
+                  <div className="font-mono-tech text-[10px] text-slate-300 leading-tight mt-0.5">
+                    Smarter Products
+                  </div>
+                </div>
+              </div>
+
+              <div className="hidden sm:flex obsidian-micro-glass ambient-drift-b absolute top-24 right-3.5 max-w-[calc(100%-1.75rem)] rounded-xl px-3 py-2 items-center gap-2.5 z-20">
+                <div className="w-8 h-8 rounded-lg obsidian-well flex items-center justify-center border border-amber-500/35 shrink-0">
+                  <Layers className="w-4 h-4 text-amber-400" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-xs font-semibold text-[#F8FAFC] leading-tight">
+                    Modern Web
+                  </div>
+                  <div className="font-mono-tech text-[10px] text-slate-300 leading-tight mt-0.5">
+                    &amp; Telegram TMA
+                  </div>
+                </div>
+              </div>
+
+              <div className="hidden sm:block obsidian-well ambient-drift-c absolute bottom-3.5 left-3.5 min-w-[205px] rounded-xl px-3.5 py-3 z-20 backdrop-blur-xl bg-[#07090D]/90 border border-white/[0.1]">
+                <div className="flex items-center justify-between gap-4 pb-1.5 mb-1.5 border-b border-white/[0.06]">
+                  <span className="font-mono-tech text-[10px] text-slate-300">
+                    dev_mindset.ts
+                  </span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                </div>
+                <div className="font-mono-tech text-[11px] leading-[1.55] text-slate-300">
+                  <div>
+                    <span className="text-slate-500">//</span> Build
+                  </div>
+                  <div>
+                    <span className="text-slate-500">//</span> Innovate
+                  </div>
+                  <div>
+                    <span className="text-amber-400/90">//</span> Automate
+                  </div>
+                  <div>
+                    <span className="text-emerald-400">//</span> Grow
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Mobile-only clean craft strip beneath portrait (zero face occlusion) */}
+            <div className="sm:hidden grid grid-cols-2 gap-2.5">
+              <div className="obsidian-micro-glass rounded-xl p-3 flex items-center gap-2.5 min-w-0">
+                <div className="w-8 h-8 rounded-lg obsidian-well flex items-center justify-center border border-emerald-500/35 shrink-0">
+                  <Brain className="w-4 h-4 text-emerald-400" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-[11px] font-semibold text-[#F8FAFC] leading-tight truncate">
+                    AI Solutions
+                  </div>
+                  <div className="font-mono-tech text-[10px] text-slate-400 truncate mt-0.5">
+                    Smarter Apps
+                  </div>
+                </div>
+              </div>
+
+              <div className="obsidian-micro-glass rounded-xl p-3 flex items-center gap-2.5 min-w-0">
+                <div className="w-8 h-8 rounded-lg obsidian-well flex items-center justify-center border border-amber-500/35 shrink-0">
+                  <Layers className="w-4 h-4 text-amber-400" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-[11px] font-semibold text-[#F8FAFC] leading-tight truncate">
+                    Modern Web
+                  </div>
+                  <div className="font-mono-tech text-[10px] text-slate-400 truncate mt-0.5">
+                    &amp; TG TMA
+                  </div>
+                </div>
+              </div>
+
+              <div className="col-span-2 obsidian-well rounded-xl px-3.5 py-2.5 flex flex-col gap-1">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono-tech text-[10px] text-slate-400">
+                    dev_mindset.ts
+                  </span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                </div>
+                <span className="font-mono-tech text-[10px] text-slate-300 leading-snug">
+                  // Build · Innovate · <span className="text-amber-400">Automate</span> · <span className="text-emerald-400">Grow</span>
+                </span>
+              </div>
+            </div>
+          </TiltCard>
+        </div>
+
+        {/* Bottom Spatial Metric Strip */}
+        <div className="mt-5 grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+          {personalInfo.stats.map((stat, idx) => {
+            const isEmerald = idx % 2 === 0;
+            return (
+              <TiltCard
+                key={stat.label}
+                maxTilt={4}
+                lift={2}
+                accent={isEmerald ? 'emerald' : 'amber'}
+                className="rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3 min-w-0"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono-tech text-[10px] tracking-[0.14em] text-slate-500">
+                    M.0{idx + 1}
+                  </span>
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full ${
+                      isEmerald ? 'bg-emerald-400/80' : 'bg-amber-400/80'
+                    }`}
+                  />
+                </div>
+                <div className="min-w-0">
+                  <div className="font-mono-tech text-2xl sm:text-3xl font-bold text-[#F8FAFC] leading-none">
+                    {stat.value}
+                  </div>
+                  <div className="text-xs sm:text-[13px] font-medium text-slate-300 mt-2 truncate">
+                    {stat.label}
+                  </div>
+                  <div className="text-[11px] text-slate-500 mt-0.5 line-clamp-1">
+                    {stat.desc}
+                  </div>
+                </div>
+              </TiltCard>
+            );
+          })}
         </div>
       </div>
     </section>

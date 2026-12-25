@@ -1,98 +1,107 @@
 import React from 'react';
-import { ArrowRight, Compass, LayoutList, CodeXml, Rocket } from 'lucide-react';
+import { CodeXml, Compass, LayoutList, Rocket } from 'lucide-react';
 import { processSteps } from '../data/portfolioData';
+import { ScrollCameraSection } from './spatial/ScrollCameraSection';
+import { TiltCard } from './spatial/TiltCard';
 
 export const Process: React.FC = () => {
-  const getStepIcon = (index: number) => {
-    switch (index) {
+  const getIcon = (idx: number, isEmerald: boolean) => {
+    const cls = `w-4 h-4 ${isEmerald ? 'text-emerald-400' : 'text-amber-400'}`;
+    switch (idx) {
       case 0:
-        return <Compass className="w-5 h-5 text-indigo-500" />;
+        return <Compass className={cls} />;
       case 1:
-        return <LayoutList className="w-5 h-5 text-emerald-500" />;
+        return <LayoutList className={cls} />;
       case 2:
-        return <CodeXml className="w-5 h-5 text-violet-500" />;
-      case 3:
-        return <Rocket className="w-5 h-5 text-cyan-500" />;
+        return <CodeXml className={cls} />;
       default:
-        return <Compass className="w-5 h-5 text-indigo-500" />;
-    }
-  };
-
-  const getStepColor = (index: number) => {
-    switch (index) {
-      case 0:
-        return 'from-blue-600 to-indigo-600 text-white';
-      case 1:
-        return 'from-emerald-500 to-teal-500 text-white';
-      case 2:
-        return 'from-indigo-600 to-violet-600 text-white';
-      case 3:
-        return 'from-teal-500 to-cyan-500 text-white';
-      default:
-        return 'from-blue-600 to-indigo-600 text-white';
+        return <Rocket className={cls} />;
     }
   };
 
   return (
-    <section id="process" className="py-24 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-100 dark:border-indigo-800/50">
-            ✦ MY PROCESS
-          </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            From Idea to Reality
+    <section id="process" className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 relative">
+      <ScrollCameraSection className="max-w-6xl mx-auto">
+        <div className="space-y-3 max-w-2xl mb-14">
+          <p className="font-mono-tech text-[11px] sm:text-xs uppercase tracking-[0.2em] text-slate-400">
+            <span className="text-amber-400">04</span> // Execution Protocol
+          </p>
+          <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-[#F8FAFC] leading-[1.06]">
+            From Concept to Production
           </h2>
-          <p className="text-slate-600 dark:text-slate-400 text-base sm:text-lg">
-            A smooth, transparent, and agile workflow to ensure your project exceeds expectations at every phase.
+          <p className="text-sm sm:text-base text-slate-400 leading-relaxed">
+            Shaffof, tartibli va natijaga yo&apos;naltirilgan 4 bosqichli muhandislik jarayoni.
           </p>
         </div>
 
-        {/* 4 Process Steps */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
-          {processSteps.map((step, idx) => (
-            <div
-              key={step.step}
-              className="glass-panel p-7 rounded-3xl flex flex-col justify-between group hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 relative border border-white/80 dark:border-slate-800"
-            >
-              <div>
-                {/* Step Circle & Icon */}
-                <div className="flex items-center justify-between mb-6">
-                  <div className={`w-12 h-12 rounded-2xl bg-gradient-to-tr ${getStepColor(idx)} flex items-center justify-center font-bold text-sm shadow-md`}>
-                    {step.step}
-                  </div>
-                  <div className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500">
-                    {getStepIcon(idx)}
-                  </div>
-                </div>
+        {/* Spatial Timeline with Glowing Hairline Progress Conduit */}
+        <div className="relative">
+          {/* Horizontal conduit on desktop */}
+          <div
+            aria-hidden="true"
+            className="hidden lg:block absolute top-11 left-8 right-8 h-px bg-gradient-to-r from-emerald-500/65 via-amber-400/65 to-emerald-500/65 conduit-glow pointer-events-none"
+          />
+          {/* Vertical conduit on mobile/tablet */}
+          <div
+            aria-hidden="true"
+            className="lg:hidden absolute top-6 bottom-6 left-5 w-px bg-gradient-to-b from-emerald-500/65 via-amber-400/65 to-emerald-500/65 conduit-glow pointer-events-none"
+          />
 
-                {/* Title & Desc */}
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-1.5">
-                  {step.title}
-                </h3>
-                <h4 className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider mb-3">
-                  {step.subtitle}
-                </h4>
-                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  {step.desc}
-                </p>
-              </div>
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-5 pl-12 lg:pl-0">
+            {processSteps.map((step, idx) => {
+              const isEmerald = idx % 2 === 0;
+              return (
+                <div key={step.step} className="relative min-w-0">
+                  {/* Mobile timeline node dot */}
+                  <span
+                    aria-hidden="true"
+                    className={`lg:hidden absolute -left-[33px] top-6 w-3 h-3 rounded-full border-2 border-[#06070A] ${
+                      isEmerald ? 'bg-emerald-400' : 'bg-amber-400'
+                    }`}
+                  />
 
-              {/* Connecting arrow indicator for desktop (except last item) */}
-              {idx < processSteps.length - 1 && (
-                <div className="hidden lg:block absolute -right-3 top-1/2 -translate-y-1/2 z-20 pointer-events-none">
-                  <div className="w-6 h-6 rounded-full bg-indigo-50 dark:bg-slate-800 border border-indigo-200 dark:border-slate-700 flex items-center justify-center text-indigo-600 dark:text-indigo-400 shadow-xs">
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </div>
+                  <TiltCard
+                    maxTilt={4.5}
+                    accent={isEmerald ? 'emerald' : 'amber'}
+                    className="rounded-2xl p-6 h-full flex flex-col justify-between gap-6"
+                  >
+                    <div className="flex items-center justify-between gap-3">
+                      <span
+                        className={`font-mono-tech text-xs font-bold px-3 py-1.5 rounded-xl obsidian-well border ${
+                          isEmerald
+                            ? 'text-emerald-400 border-emerald-500/35'
+                            : 'text-amber-400 border-amber-500/35'
+                        }`}
+                      >
+                        {step.step}
+                      </span>
+                      <div className="w-9 h-9 rounded-xl obsidian-well flex items-center justify-center">
+                        {getIcon(idx, isEmerald)}
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <h3 className="font-display text-lg font-bold text-[#F8FAFC] leading-snug">
+                        {step.title}
+                      </h3>
+                      <p
+                        className={`font-mono-tech text-[11px] uppercase tracking-wider ${
+                          isEmerald ? 'text-emerald-400/90' : 'text-amber-400/90'
+                        }`}
+                      >
+                        {step.subtitle}
+                      </p>
+                      <p className="text-sm text-slate-400 leading-relaxed pt-1">
+                        {step.desc}
+                      </p>
+                    </div>
+                  </TiltCard>
                 </div>
-              )}
-            </div>
-          ))}
+              );
+            })}
+          </div>
         </div>
-
-      </div>
+      </ScrollCameraSection>
     </section>
   );
 };
